@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { PrismaClient } from '@prisma/client/edge'
 import { withAccelerate } from '@prisma/extension-accelerate'
 import { sign, verify } from 'hono/jwt'
+import { signupInput } from '@ermazam/blogging-common';
 
 type Env = {
   Bindings:{
@@ -20,6 +21,14 @@ userRouter.post('signup', async(c) =>{
     }).$extends(withAccelerate())
 
     const body = await c.req.json();
+    const success = signupInput.safeParse(body);
+    console.log("Sucess", success);
+    if(!success.success){
+        c.status(411);
+        return c.json({
+            message:"Wrong inputs"
+        })
+    }
 
     try{
         const user = await prisma.user.create({
