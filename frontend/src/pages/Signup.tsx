@@ -1,4 +1,5 @@
 import { Quote } from "../components/Quote"
+import { SignupComponent } from "../components/SignupComponent"
 
 export const Signup = () => {
   return (
@@ -6,6 +7,7 @@ export const Signup = () => {
       {/* Left side: Signup form */}
       <div className="flex items-center justify-center p-8">
         {/* your signup form code */}
+        <SignupComponent />
       </div>
 
       {/* Right side: Quote */}
